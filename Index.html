@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#087d48">
+  <title>PelangganKu - Toko Online</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <h1 id="namaToko">PelangganKu</h1>
+  <p>Belanja mudah, cepat dan praktis</p>
+  <button onclick="bukaAdmin()">⚙️ Admin</button>
+</header>
+
+<main>
+
+  <section class="hero">
+    <h2>Selamat Datang!</h2>
+    <p>Temukan kebutuhan Anda di toko kami.</p>
+  </section>
+
+  <section>
+    <h2>Daftar Produk</h2>
+    <input
+      type="search"
+      id="cariProduk"
+      placeholder="Cari produk..."
+      oninput="tampilkanProduk()"
+    >
+    <div id="daftarProduk" class="product-grid"></div>
+  </section>
+
+  <section>
+    <button onclick="bukaKeranjang()">
+      🛒 Keranjang (<span id="jumlahKeranjang">0</span>)
+    </button>
+  </section>
+
+</main>
+
+<!-- MODAL KERANJANG -->
+<div id="modalKeranjang" class="modal">
+
+  <div class="modal-content">
+    <h2>🛒 Keranjang Belanja</h2>
+
+    <div id="isiKeranjang"></div>
+
+    <div id="totalBelanja"></div>
+
+    <hr>
+
+    <h3>Data Pelanggan</h3>
+
+    <input
+      type="text"
+      id="namaPelanggan"
+      placeholder="Nama lengkap"
+    >
+
+    <input
+      type="tel"
+      id="teleponPelanggan"
+      placeholder="Nomor HP"
+    >
+
+    <textarea
+      id="alamatPelanggan"
+      placeholder="Alamat lengkap pengiriman"
+    ></textarea>
+
+    <h3>📍 Lokasi Pengiriman</h3>
+
+    <button onclick="ambilLokasi()">
+      Ambil Lokasi GPS
+    </button>
+
+    <p id="statusLokasi">Lokasi belum diambil.</p>
+
+    <button onclick="hitungOngkir()">
+      Hitung Ongkir
+    </button>
+
+    <div id="hasilOngkir"></div>
+
+    <hr>
+
+    <button onclick="checkout()">
+      Pesan Sekarang via WhatsApp
+    </button>
+
+    <button onclick="tutupModal('modalKeranjang')">
+      Tutup
+    </button>
+
+  </div>
+</div>
+
+<!-- MODAL ADMIN -->
+<div id="modalAdmin" class="modal">
+
+  <div class="modal-content">
+
+    <h2>⚙️ Dashboard Admin</h2>
+
+    <p id="statusAdmin">Admin belum login</p>
+
+    <button onclick="loginAdmin()">Login Admin</button>
+    <button onclick="logoutAdmin()">Logout</button>
+    <button onclick="gantiPinAdmin()">Ganti PIN Admin</button>
+
+    <hr>
+
+    <h3>Statistik Toko</h3>
+
+    <p>Total Produk: <strong id="totalProduk">0</strong></p>
+    <p>Total Stok: <strong id="totalStok">0</strong></p>
+    <p>Total Pesanan: <strong id="totalPesanan">0</strong></p>
+
+    <hr>
+
+    <h3>Tambah / Edit Produk</h3>
+
+    <input type="hidden" id="produkId">
+
+    <input
+      type="text"
+      id="namaProduk"
+      placeholder="Nama produk"
+    >
+
+    <input
+      type="number"
+      id="hargaProduk"
+      placeholder="Harga produk"
+      min="0"
+    >
+
+    <input
+      type="number"
+      id="stokProduk"
+      placeholder="Jumlah stok"
+      min="0"
+    >
+
+    <textarea
+      id="deskripsiProduk"
+      placeholder="Deskripsi produk"
+    ></textarea>
+
+    <label>Foto Produk dari Galeri</label>
+
+    <input
+      type="file"
+      id="fotoProduk"
+      accept="image/*"
+    >
+
+    <div id="previewFoto"></div>
+
+    <button onclick="simpanProduk()">
+      Simpan Produk
+    </button>
+
+    <button onclick="resetFormProduk()">
+      Reset Form
+    </button>
+
+    <h3>Daftar Produk Admin</h3>
+    <div id="daftarAdminProduk"></div>
+
+    <hr>
+
+    <h3>Pengaturan Toko</h3>
+
+    <input
+      type="text"
+      id="inputNamaToko"
+      placeholder="Nama toko"
+    >
+
+    <input
+      type="tel"
+      id="nomorWhatsApp"
+      placeholder="Nomor WhatsApp toko"
+    >
+
+    <h4>Lokasi Toko</h4>
+
+    <input
+      type="number"
+      step="any"
+      id="lokasiTokoLat"
+      placeholder="Latitude toko"
+    >
+
+    <input
+      type="number"
+      step="any"
+      id="lokasiTokoLng"
+      placeholder="Longitude toko"
+    >
+
+    <input
+      type="number"
+      id="tarifOngkir"
+      placeholder="Tarif per kilometer"
+    >
+
+    <input
+      type="number"
+      id="ongkirMinimum"
+      placeholder="Ongkir minimum"
+    >
+
+    <button onclick="simpanPengaturan()">
+      Simpan Pengaturan Toko
+    </button>
+
+    <hr>
+
+    <h3>Riwayat Pesanan</h3>
+
+    <div id="riwayatPesanan"></div>
+
+    <button onclick="hapusSemuaPesanan()">
+      Hapus Semua Pesanan
+    </button>
+
+    <hr>
+
+    <button onclick="tutupModal('modalAdmin')">
+      Tutup Admin
+    </button>
+
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 PelangganKu</p>
+  <p>Belanja mudah dan nyaman.</p>
+</footer>
+
+<script src="app.js"></script>
+
+<nav class="nav-bawah">
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    🏠
+    <span>Beranda</span>
+  </button>
+
+  <button onclick="bukaKeranjang()">
+    🛒
+    <span>Keranjang</span>
+    <span id="jumlahKeranjangBawah">0</span>
+  </button>
+
+  <button onclick="bukaAdmin()">
+    ⚙️
+    <span>Admin</span>
+  </button>
+</nav>
+
+</body>
+</html>
